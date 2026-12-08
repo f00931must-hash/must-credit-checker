@@ -201,7 +201,12 @@
           <label>專業必修<input id="majorRequiredInput" type="number" placeholder="請輸入" min="0" required></label>
           <label>專業選修<input id="majorElectiveInput" type="number" placeholder="請輸入" min="0" required></label>
         </div>
-        <button type="button" id="officialFind">尋找官方課程規劃表</button><div id="officialResults" role="status"></div><label>上傳時序表PDF<input id="curriculumPdfInput" type="file" accept="application/pdf" required></label>
+        <fieldset><legend>新增時序表方式</legend>
+          <label><input type="radio" name="curriculumSourceMode" value="pdf" checked>上傳 PDF</label>
+          <label><input type="radio" name="curriculumSourceMode" value="text">貼上 PDF 文字</label>
+        </fieldset>
+        <div id="newCurriculumPdfPanel"><button type="button" id="officialFind">尋找官方課程規劃表</button><div id="officialResults" role="status"></div><label>上傳時序表PDF<input id="curriculumPdfInput" type="file" accept="application/pdf" required></label></div>
+        <div id="newCurriculumTextPanel" class="hidden"><label>貼上 PDF 文字<textarea id="newCurriculumText" rows="10" placeholder="在PDF按 Ctrl＋A、Ctrl＋C，再於此按 Ctrl＋V"></textarea></label><p class="hint-left">不必上傳PDF。只貼適用學制的中文課程表，辨識後請核對各科學期、類別與學分。純文字無法保留跨欄版面，學期會先列為待核對。</p></div>
         <p class="hint-left">原始PDF保留於此瀏覽器供核對；AI辨識時會傳送選取頁面至既有AI服務。換電腦或清除瀏覽器資料後須重新選檔。</p>
         <p class="form-error" id="curriculumError"></p>
         <button class="primary" id="saveCurriculumBtn" value="default">選取PDF並建立待辨識版本</button>
@@ -266,7 +271,7 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="credit-ai-cloudrun-route.js?v=1.0.0"></script>
-  <script type="module" src="curriculum-upgrade-app.js?v=20261208-paste"></script>
+  <script type="module" src="curriculum-upgrade-app.js?v=20261208-create-text"></script>
 </body>
 </html>
 
