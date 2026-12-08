@@ -232,6 +232,12 @@
         <div><strong>選擇要辨識的 PDF 頁面</strong><p class="hint-left">系統會預選可能包含中文課程表的頁面，請確認後再辨識。</p></div>
         <div id="curriculumPageGrid" class="page-preview-grid"></div>
       </section>
+      <button type="button" id="pasteCurriculumBtn">貼上 PDF 文字</button>
+      <section id="curriculumPastePanel" class="hidden">
+        <p>在 PDF 按 Ctrl＋A、Ctrl＋C，再貼到下方。建議只貼適用學制的中文課程表；跨欄文字仍須核對學期、類別與學分。有原 PDF 頁面時會一起參考，純文字結果須手動指定學期。</p>
+        <label>PDF 原始文字<textarea id="curriculumPasteText" rows="10" placeholder="在此按 Ctrl＋V 貼上PDF文字"></textarea></label>
+        <button type="button" id="parsePastedCurriculumBtn">辨識貼上的文字</button>
+      </section>
       <label>課程資料<textarea id="courseImportText" class="course-import" placeholder="1-1｜校必修｜分類通識-課名(領域)｜2&#10;1-1｜專業必修｜旅館事業概論｜2"></textarea></label>
       <p class="hint-left">類別限：校必修、院必修、專業必修、專業選修。</p>
       <p class="form-error" id="courseEditorError"></p>
@@ -260,7 +266,7 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="credit-ai-cloudrun-route.js?v=1.0.0"></script>
-  <script type="module" src="curriculum-upgrade-app.js?v=20261105-login"></script>
+  <script type="module" src="curriculum-upgrade-app.js?v=20261208-paste"></script>
 </body>
 </html>
 
