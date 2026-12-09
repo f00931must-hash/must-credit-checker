@@ -23,3 +23,19 @@ test('text-only actual handler fills review draft without PDF or database writes
  const fn=vm.runInNewContext(source.slice(source.indexOf('async function parseCurriculumWithAI('),source.indexOf('document.getElementById("pasteCurriculumBtn")'))+';parseCurriculumWithAI',context);
  await fn(under);assert.equal(context.courseImportText.value,'待核對｜專業必修｜機械製造｜2');assert.equal(refreshed,1);assert.match(context.courseEditorError.textContent,/手動指定/);assert.equal(context.aiParseBtn.disabled,false);
 });
+
+test('combined payload preserves PDF coordinates alongside unpositioned pasted text',()=>{
+ const payload=buildPastedCurriculumPayload(under,curriculum,[{pageNo:3,mimeType:'image/jpeg',data:'pdf',text:'原表文字',textItems:[{text:'上學期',x:100,y:300}]}]);
+ assert.equal(payload.referenceText[0].page,0);assert.equal(payload.referenceText[1].page,3);assert.equal(payload.referenceText[1].items[0].x,100);assert.equal(payload.images[0].data,'pdf');
+});
+test('combined actual handler keeps image-derived term and compacts repeated issues',async()=>{
+ const source=await readFile(new URL('../curriculum-upgrade-app.js',import.meta.url),'utf8');let sent;
+ const context={editingCurriculum:structuredClone(curriculum),localCurriculumPdfs:new Map([['c',{}]]),sourceLoad:async()=>null,curriculumPdfPages:new Map([['c',[{selected:true,pageNo:1,data:'pdf',mimeType:'image/jpeg'}]]]),courseEditorError:{},aiParseBtn:{},courseEditorDialog:{open:true},courseImportText:{value:''},AI_WORKER_URL:'mock',AbortSignal,console,targets:{},inspectCourses:c=>c.map(x=>({...x,issues:[]})),cleanCourseName:s=>s,refreshCurriculumReview(){},buildPastedCurriculumPayload,fetch:async(_url,req)=>{sent=JSON.parse(req.body);return {ok:true,json:async()=>({success:true,curriculum:{totalCredits:128,courses:[{term:'2-1',category:'專業必修',name:'機械製造',credits:2}],warnings:['請核對','請核對']}})}}};
+ const fn=vm.runInNewContext(source.slice(source.indexOf('async function parseCurriculumWithAI('),source.indexOf('document.getElementById("pasteCurriculumBtn")'))+';parseCurriculumWithAI',context);
+ await fn(under);assert.equal(sent.images[0].data,'pdf');assert.equal(context.courseImportText.value,'2-1｜專業必修｜機械製造｜2');assert.match(context.courseEditorError.textContent,/PDF＋文字辨識/);assert.equal((context.courseEditorError.textContent.match(/請核對/g)||[]).length,1);
+});
+test('trailing hour-credit annotations cleaned while true course sequence is preserved',async()=>{
+ const quality=await readFile(new URL('../curriculum-quality.js',import.meta.url),'utf8');const api=vm.runInNewContext(quality.replaceAll('export function','function')+';({cleanCourseName,inspectCourses})');
+ assert.equal(api.cleanCourseName('機械製圖2/2'),'機械製圖');assert.equal(api.cleanCourseName('工廠實習(二)'),'工廠實習(二)');assert.equal(api.cleanCourseName('3D列印技術'),'3D列印技術');
+ const c=api.inspectCourses([{term:'1-1',name:'機械製圖2/2',category:'專業必修',credits:2}])[0];assert.equal(c.rawName,'機械製圖2/2');assert.equal(c.name,'機械製圖');assert.equal(c.issues.length,1);
+});

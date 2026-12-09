@@ -11,9 +11,11 @@ export function preparePastedCurriculum(raw,curriculum={}){
  return {text};
 }
 export function buildPastedCurriculumPayload(text,curriculum,pages=[]){
+ if(pages.length>6)throw Error("PDF＋文字一次最多6個原始頁面，請只勾選適用學制的中文頁面。");
  const context=`適用：${curriculum.admissionYear||''}學年度 ${curriculum.department||''} ${curriculum.program||''}。以下是複製文字，沒有PDF座標，不能以文字順序推斷跨欄學期；不確定學期、類別或學分請標待核對。只處理上述學制，排除其他學制、英文重複表。\n`;
  const chunks=[];for(let i=0;i<text.length;i+=10000)chunks.push(text.slice(i,i+10000));
- const referenceText=chunks.map((part,i)=>({page:i+1,text:context+part,items:[]}));
+ const referenceText=chunks.map((part,i)=>({page:0,text:`貼上文字段落${i+1}（非PDF頁碼）：${context}${part}`,items:[]}));
+ if(pages.length)referenceText.push(...pages.slice(0,6).map(p=>({page:p.pageNo,text:p.text||"",items:p.textItems||[]})));
  let images=pages.slice(0,6).map(p=>({mimeType:p.mimeType,data:p.data}));
  let imageContext=pages.slice(0,6).map(p=>({page:p.pageNo,region:'原始PDF完整頁面，文字僅輔助校正，依原表座標判定學期'}));
  if(!images.length){
