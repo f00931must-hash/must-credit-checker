@@ -1,4 +1,4 @@
-import {parseTranscriptText} from "./transcript-text.mjs?v=1";
+import {parseTranscriptText} from "./transcript-text.mjs?v=2";
 import {preparePastedCurriculum,buildPastedCurriculumPayload} from "./curriculum-paste.mjs?v=2";
 import {installCurriculumReview} from "./curriculum-review.js?v=2.0.3";
 import {cleanCourseName,inspectCourses} from "./curriculum-quality.js?v=2.0.6";
@@ -139,7 +139,7 @@ document.getElementById("parseTranscriptTextBtn").onclick=()=>{
   if(!transcriptTargetTerm.value)throw Error("請先選擇成績所屬的年級／學期。");
   const data=parseTranscriptText(document.getElementById("transcriptTextInput").value);
   transcriptTextDraft={data,targetTerm:transcriptTargetTerm.value,studentDocId:student.docId};
-  document.getElementById("transcriptTextReview").innerHTML=`<p>${escapeHtml(terms[transcriptTargetTerm.value])}，共${data.courses.length}門。請核對課名、學分與分數；通過的課程仍需比對時序表，分類通識依原流程人工確認領域。</p><table><thead><tr><th>課號</th><th>課名</th><th>學分</th><th>成績</th><th>判定</th></tr></thead><tbody>${data.courses.map(c=>`<tr><td>${escapeHtml(c.courseId)}</td><td>${escapeHtml(c.name)}</td><td>${c.credits}</td><td>${escapeHtml(c.score)}</td><td>${c.needsReview?"待人工確認":c.passed?"通過":"未通過，不計分"}</td></tr>`).join("")}</tbody></table>`;
+  document.getElementById("transcriptTextReview").innerHTML=`<p>${escapeHtml(terms[transcriptTargetTerm.value])}，共${data.courses.length}門。請核對課名、學分與分數；通過的課程仍需比對時序表，分類通識依原流程人工確認領域。</p><table><thead><tr><th>課名</th><th>學分</th><th>成績</th><th>判定</th></tr></thead><tbody>${data.courses.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td>${c.credits}</td><td>${escapeHtml(c.score)}</td><td>${c.needsReview?"待人工確認":c.passed?"通過":"未通過，不計分"}</td></tr>`).join("")}</tbody></table>`;
   document.getElementById("confirmTranscriptTextBtn").disabled=false;transcriptPasteError.textContent="解析完成，確認無誤後再匯入；目前尚未儲存。";
  }catch(error){transcriptPasteError.textContent=error.message;}
 };
