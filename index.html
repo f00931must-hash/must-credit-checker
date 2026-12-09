@@ -75,7 +75,7 @@
     </section>
 
     <section id="detailView" class="view hidden">
-      <div class="detail-actions"><button class="back-button" id="detailBack">← 返回</button><button class="primary teacher-only" id="importTranscriptBtn">貼上歷史成績截圖</button></div>
+      <div class="detail-actions"><button class="back-button" id="detailBack">← 返回</button><button class="primary teacher-only" id="importTranscriptBtn">貼上歷史成績（截圖／文字）</button></div>
       <div id="studentHeader" class="student-header card"></div>
       <div id="transcriptUndoNotice" class="undo-notice hidden"></div>
       <div id="creditSummary" class="credit-grid"></div>
@@ -253,7 +253,7 @@
 
   <dialog id="transcriptPasteDialog" class="wide-dialog">
     <form method="dialog">
-      <div class="dialog-heading"><div><h3>貼上歷史成績截圖</h3><p class="hint-left">截圖後直接按 Ctrl＋V，不需要另存圖片。</p></div><button value="cancel" formnovalidate aria-label="關閉">×</button></div>
+      <div class="dialog-heading"><div><h3>貼上歷史成績（截圖／文字）</h3><p class="hint-left">截圖後直接按 Ctrl＋V，不需要另存圖片。</p></div><button value="cancel" formnovalidate aria-label="關閉">×</button></div>
       <label>這張成績屬於哪個年級／學期？
         <select id="transcriptTargetTerm" required></select>
         <small class="hint-left">系統只會比對這個學期的時序表課程，避免英文、體育貼到其他學期。</small>
@@ -263,6 +263,13 @@
         <span>先點一下此區域，再按 Ctrl＋V</span>
         <img id="transcriptPreview" class="hidden" alt="歷史成績截圖預覽">
       </div>
+      <details id="transcriptTextPanel"><summary>改用貼上成績文字</summary>
+        <p>複製單一學期的完整課程表，須含課號、課名、學分、選別與成績。先解析核對，再確認匯入；不用呼叫AI。</p>
+        <label>成績原文<textarea id="transcriptTextInput" rows="10" placeholder="在此按 Ctrl＋V 貼上成績表文字"></textarea></label>
+        <button type="button" id="parseTranscriptTextBtn">解析成績文字</button>
+        <div id="transcriptTextReview"></div>
+        <button type="button" id="confirmTranscriptTextBtn" disabled>確認文字成績並匯入</button>
+      </details>
       <p class="form-error" id="transcriptPasteError"></p>
       <menu><button value="cancel" formnovalidate>取消</button><button type="button" id="clearTranscriptImageBtn" disabled>清除重貼</button><button type="button" class="primary" id="analyzeTranscriptBtn" disabled>AI辨識成績</button></menu>
     </form>
@@ -272,7 +279,7 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="credit-ai-cloudrun-route.js?v=1.0.0"></script>
-  <script type="module" src="curriculum-upgrade-app.js?v=20261209-combined"></script>
+  <script type="module" src="curriculum-upgrade-app.js?v=20261209-transcript-text"></script>
 </body>
 </html>
 
