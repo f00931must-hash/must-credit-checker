@@ -7,7 +7,7 @@ const sample='課號\nCourse ID\t課名\nCourse Title\t學分\nUnits\t選別\nRe
 test('user sample yields 11 Chinese course titles, exact scores and 22 source credits',()=>{const data=parseTranscriptText(sample);assert.equal(data.courses.length,11);assert.deepEqual(data.courses.map(x=>x.name),names);assert.deepEqual(data.courses.map(x=>Number(x.score)),scores);assert.equal(data.courses.reduce((n,c)=>n+c.credits,0),22);assert.ok(data.courses.every(c=>c.passed&&!c.needsReview));});
 const row=(id,credits,score)=>`${id}\t測試課程(一)\nEnglish\t${credits}\t必修\nrequired subject\t${score}`;
 test('0,59 fail; 60/P pass; zero-credit required courses and unknown scores retained for review',()=>{const c=parseTranscriptText([row('ABC001',0,'P'),row('ABC002',2,0),row('ABC003',2,59),row('ABC004',2,60),row('ABC005',.5,'未到')].join('\n')).courses;assert.equal(c[0].credits,0);assert.deepEqual(c.map(x=>x.passed),[true,false,false,true,false]);assert.equal(c[4].needsReview,true)});
-test('reject empty, missing score, incomplete rows, repeated IDs and mixed totals instead of guessing',()=>{for(const text of ['',row('ABC001',2,''),row('ABC001',2,66)+'\n共修學分\n22',row('ABC001',2,66)+'\n'+row('ABC001',2,80),row('ABC001',2,101),row('ABC001',12,80)])assert.throws(()=>parseTranscriptText(text));});
+test('reject empty, missing score, incomplete rows and mixed totals instead of guessing',()=>{for(const text of ['',row('ABC001',2,''),row('ABC001',2,66)+'\n共修學分\n22',row('ABC001',2,101),row('ABC001',12,80)])assert.throws(()=>parseTranscriptText(text));});
 test('existing matching recognizes correct semester, excludes failed credits and keeps general education in manual review',async()=>{
  const src=await readFile(new URL('../curriculum-upgrade-app.js',import.meta.url),'utf8');
  const current={docId:'S',courses:[{id:'A',name:'應用中文(一)',credits:2,term:'1-1',status:'missing'},{id:'B',name:'應用中文(一)',credits:2,term:'2-1',status:'missing'},{id:'C',name:'程式設計概論',credits:2,term:'1-1',status:'missing'}]};
@@ -24,3 +24,9 @@ test('preview never writes; confirmation uses existing undo record and restores 
  vm.runInNewContext(source.slice(source.indexOf('let transcriptTextDraft='),source.indexOf('let pastedTranscriptImage=')),context);
  nodes.parseTranscriptTextBtn.onclick();assert.equal(writes,0);assert.match(nodes.transcriptTextReview.innerHTML,/餐飲廚藝概論/);assert.equal(nodes.confirmTranscriptTextBtn.disabled,false);await nodes.confirmTranscriptTextBtn.onclick();assert.equal(writes,1);assert.equal(active.courses[0].status,"missing");assert.equal(active.lastTranscriptImport,undefined);assert.match(context.transcriptPasteError.textContent,/尚未完成儲存/);
 });
+
+test('repeated general education IDs retain separate titles, scores and pass states',()=>{
+ const text='ACB0AA1\t分類通識-倫理思維與現代社會(人文領域)\nGeneral Education\t2\t必修\nrequired subject\t66\nACB0AA1\t分類通識-藝術欣賞(藝術領域)\nGeneral Education\t2\t必修\nrequired subject\t59';
+ const courses=parseTranscriptText(text).courses;assert.equal(courses.length,2);assert.equal(courses[0].passed,true);assert.equal(courses[1].passed,false);assert.notEqual(courses[0].name,courses[1].name);assert.equal(courses[0].courseId,courses[1].courseId);
+});
+test('identical course codes do not collapse distinct courses',()=>{assert.equal(parseTranscriptText(row('ABC001',2,66)+'\n'+row('ABC001',2,80)).courses.length,2)});
