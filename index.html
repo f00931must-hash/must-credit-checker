@@ -204,6 +204,7 @@
         <fieldset><legend>新增時序表方式</legend>
           <label><input type="radio" name="curriculumSourceMode" value="pdf" checked>上傳 PDF</label>
           <label><input type="radio" name="curriculumSourceMode" value="text">貼上 PDF 文字</label>
+          <label><input type="radio" name="curriculumSourceMode" value="combined">PDF＋文字一起辨識</label>
         </fieldset>
         <div id="newCurriculumPdfPanel"><button type="button" id="officialFind">尋找官方課程規劃表</button><div id="officialResults" role="status"></div><label>上傳時序表PDF<input id="curriculumPdfInput" type="file" accept="application/pdf" required></label></div>
         <div id="newCurriculumTextPanel" class="hidden"><label>貼上 PDF 文字<textarea id="newCurriculumText" rows="10" placeholder="在PDF按 Ctrl＋A、Ctrl＋C，再於此按 Ctrl＋V"></textarea></label><p class="hint-left">不必上傳PDF。只貼適用學制的中文課程表，辨識後請核對各科學期、類別與學分。純文字無法保留跨欄版面，學期會先列為待核對。</p></div>
@@ -241,7 +242,7 @@
       <section id="curriculumPastePanel" class="hidden">
         <p>在 PDF 按 Ctrl＋A、Ctrl＋C，再貼到下方。建議只貼適用學制的中文課程表；跨欄文字仍須核對學期、類別與學分。有原 PDF 頁面時會一起參考，純文字結果須手動指定學期。</p>
         <label>PDF 原始文字<textarea id="curriculumPasteText" rows="10" placeholder="在此按 Ctrl＋V 貼上PDF文字"></textarea></label>
-        <button type="button" id="parsePastedCurriculumBtn">辨識貼上的文字</button>
+        <button type="button" id="parsePastedCurriculumBtn">辨識 PDF＋文字（無 PDF 則辨識文字）</button>
       </section>
       <label>課程資料<textarea id="courseImportText" class="course-import" placeholder="1-1｜校必修｜分類通識-課名(領域)｜2&#10;1-1｜專業必修｜旅館事業概論｜2"></textarea></label>
       <p class="hint-left">類別限：校必修、院必修、專業必修、專業選修。</p>
@@ -271,7 +272,7 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="credit-ai-cloudrun-route.js?v=1.0.0"></script>
-  <script type="module" src="curriculum-upgrade-app.js?v=20261208-create-text"></script>
+  <script type="module" src="curriculum-upgrade-app.js?v=20261209-combined"></script>
 </body>
 </html>
 
