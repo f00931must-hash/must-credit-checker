@@ -6,7 +6,7 @@
   <meta name="description" content="明新科技大學資源教室學分檢核系統">
   <title>學分檢核系統｜明新科技大學資源教室</title>
   <link rel="stylesheet" href="styles.css?v=1.5.6">
-  <link rel="stylesheet" href="gear-design.css?v=20261210-curriculum">
+  <link rel="stylesheet" href="gear-design.css?v=20261210-metal">
 </head>
 <body>
   <aside class="gear-sidebar" aria-label="學分工作區導覽">
@@ -115,7 +115,9 @@
     <form id="curriculumForm">
       <div class="gear-curriculum-heading"><div><p class="eyebrow">CURRICULUM ENGINE</p><h2 id="curriculumPageTitle">時序表管理</h2><p>按入學年度、科系與學制，管理每一段修課路徑。</p></div><button type="button" id="curriculumPageBack" class="gear-outline">回到我的學生</button></div>
       <div class="gear-curriculum-tabs" aria-label="時序表管理功能"><button type="button" id="showCurriculumList" class="active" aria-pressed="true">時序表清單</button><button type="button" id="showCurriculumCreate" aria-pressed="false">＋ 新增時序表</button></div>
+      <div id="gearCurriculumTools" class="gear-curriculum-tools"><label>搜尋時序表<input id="curriculumSearch" type="search" placeholder="搜尋科系、年度、學制或檔名" autocomplete="off"></label><label>排序<select id="curriculumSort"><option value="year-desc">入學年度：新到舊</option><option value="year-asc">入學年度：舊到新</option><option value="name">科系名稱</option><option value="status">啟用狀態</option></select></label><button type="button" id="clearCurriculumSearch">清除搜尋</button><span id="curriculumResultCount" role="status" aria-live="polite"></span></div>
       <div id="curriculumList" class="curriculum-list"></div>
+      <p id="curriculumSearchEmpty" class="gear-search-empty" hidden>沒有符合的時序表，請調整關鍵字或清除搜尋。</p>
       <div class="curriculum-create hidden" id="curriculumCreatePanel">
         <div class="gear-step-title"><span aria-hidden="true">⚙</span><div><h3>建立時序表版本</h3><p>選擇匯入方式，再確認課程與學分。</p></div></div>
         <div class="form-grid">
@@ -286,7 +288,7 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="credit-ai-cloudrun-route.js?v=1.0.0"></script>
-  <script type="module" src="curriculum-upgrade-app.js?v=20261210-curriculum"></script>
+  <script type="module" src="curriculum-upgrade-app.js?v=20261210-metal"></script>
 </body>
 </html>
 
