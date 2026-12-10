@@ -6,39 +6,45 @@
   <meta name="description" content="明新科技大學資源教室學分檢核系統">
   <title>學分檢核系統｜明新科技大學資源教室</title>
   <link rel="stylesheet" href="styles.css?v=1.5.6">
+  <link rel="stylesheet" href="gear-design.css?v=20261210">
 </head>
 <body>
+  <aside class="gear-sidebar" aria-label="學分工作區導覽">
+    <div class="gear-brand"><span class="gear-spin gear-logo" aria-hidden="true">⚙</span><div>學分檢核<small>CREDIT ENGINE</small></div></div>
+    <p class="gear-nav-label">管理工作區</p>
+    <button id="gearStudentsNav" class="gear-nav" disabled><span aria-hidden="true">▦</span>我的學生</button>
+    <button id="gearCurriculumNav" class="gear-nav" disabled><span aria-hidden="true">⚙</span>時序表管理</button>
+    <div class="gear-aside-bottom"><div class="gear-pair" aria-hidden="true"><span class="gear-spin">⚙</span><span class="gear-spin gear-reverse">⚙</span></div><p>讓每一學分<br>都走向畢業。</p><small>明新科技大學 · 資源教室</small></div>
+  </aside>
   <header class="topbar">
     <div>
       <p class="eyebrow">明新科技大學｜資源教室</p>
-      <h1>學分檢核系統</h1><a href="legacy.html">返回改版前版本</a>
+      <h1>學分檢核系統</h1>
     </div>
     <div class="header-actions"><span class="demo-badge" id="systemBadge">Firebase測試版</span><button class="logout-button hidden" id="logoutBtn">登出</button></div>
   </header>
 
   <main class="page-shell">
     <section id="homeView" class="view">
-      <div class="hero card">
-        <div>
-          <h2>學生學分檢核與修課管理</h2>
-        </div>
-        <div class="role-grid teacher-entry-grid">
-          <button class="role-card" id="teacherEntry">
-            <span class="role-icon">師</span>
-            <strong>老師／小幫手</strong>
-            <small>進入管理與檢核</small>
-          </button>
-        </div>
+      <div class="gear-login card">
+        <span class="gear-spin gear-login-icon" aria-hidden="true">⚙</span>
+        <p class="eyebrow">CREDIT WORKSPACE</p><h2>學分檢核工作區</h2>
+        <p>登入後直接進入學生管理與學分檢核。</p>
+        <button class="primary" id="teacherEntry" disabled>使用 Google 登入</button>
       </div>
     </section>
 
     <section id="teacherView" class="view hidden">
-      <button class="back-button" data-back="homeView">← 返回首頁</button>
       <div class="section-heading">
         <div><p class="eyebrow">老師／小幫手後台</p><h2>我的學生</h2></div>
         <div class="button-group"><button id="curriculumBtn">時序表管理</button><button class="primary" id="addStudentBtn">＋ 新增學生</button></div>
       </div>
       <div class="notice" id="teacherNotice">登入後只會載入目前帳號負責的學生。</div>
+      <div class="gear-overview" aria-label="學生工作區統計">
+        <div><span>管理學生</span><strong id="gearStudentCount">—</strong><small>目前學生</small></div>
+        <div><span>所屬系所</span><strong id="gearDepartmentCount">—</strong><small>個系所</small></div>
+        <div><span>篩選結果</span><strong id="gearVisibleCount">—</strong><small>位學生</small></div>
+      </div>
       <div class="student-tools card">
         <label class="student-search">搜尋
           <input id="studentSearchInput" type="search" placeholder="輸入姓名或學號">
@@ -279,7 +285,7 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="credit-ai-cloudrun-route.js?v=1.0.0"></script>
-  <script type="module" src="curriculum-upgrade-app.js?v=20261209-repeated-id"></script>
+  <script type="module" src="curriculum-upgrade-app.js?v=20261210-gear"></script>
 </body>
 </html>
 
