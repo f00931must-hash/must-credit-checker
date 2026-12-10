@@ -20,3 +20,9 @@
 將 curriculumDialog 容器由彈窗改成主畫面 section，保留原 ID、表單及欄位，新增清單／新增頁籤與科技風格操作按鈕。
 回復本次更新可 Revert 對應 PR，或還原上述備份的 index.html、curriculum-upgrade-app.js、gear-ui.mjs、gear-design.css。
 資料寫入、課程確認、學分修改、刪除、AI 辨識程式及既有資料均未變更。
+
+精簡時序表與金屬按鈕更新：
+備份分支 backup/before-metal-curriculum-20261210
+備份 commit f3302c1a9e0d0aa556e7bee83b6ff3a87da6053d
+新增已載入清單的搜尋／排序，保留原始卡片節點與按鈕事件。縮小卡片與內距，課程辨識視窗套用金屬鐵灰與齒輪圖示。
+搜尋排序只改變畫面順序與顯示，不新增資料讀取或寫入。回復可 Revert 本次 PR。

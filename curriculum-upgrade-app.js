@@ -1,4 +1,4 @@
-import {studentProgressMarkup,renderGearOverview,updateGearNavigation,setCurriculumPanel} from "./gear-ui.mjs?v=20261210-curriculum";
+import {studentProgressMarkup,renderGearOverview,updateGearNavigation,setCurriculumPanel,installCurriculumTools} from "./gear-ui.mjs?v=20261210-metal";
 import {parseTranscriptText} from "./transcript-text.mjs?v=2";
 import {preparePastedCurriculum,buildPastedCurriculumPayload} from "./curriculum-paste.mjs?v=2";
 import {installCurriculumReview} from "./curriculum-review.js?v=2.0.3";
@@ -39,6 +39,7 @@ document.getElementById("curriculumPageBack").onclick=()=>show("teacherView");
 document.getElementById("showCurriculumList").onclick=()=>setCurriculumPanel("list");
 document.getElementById("showCurriculumCreate").onclick=()=>setCurriculumPanel("create");
 curriculumForm.onsubmit=event=>event.preventDefault();
+installCurriculumTools();
 logoutBtn.onclick=async()=>{await signOut(auth);show("homeView")};
 
 let openingTeacher=false;
