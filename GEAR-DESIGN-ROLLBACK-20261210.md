@@ -13,3 +13,10 @@
 
 回復方式：對這次設計 PR 的合併 commit 執行 Revert，或將 index.html 與 curriculum-upgrade-app.js 還原至上方備份版本，再重新發布 GitHub Pages。
 不得以回復版型為由覆寫 Firebase 資料。本備份為程式版本備份，不是學生資料匯出。
+
+時序表獨立頁面更新：
+備份分支 backup/before-curriculum-page-20261210
+備份 commit eb46baffbf7735ab7a7febdfc682bd183f04c1dd
+將 curriculumDialog 容器由彈窗改成主畫面 section，保留原 ID、表單及欄位，新增清單／新增頁籤與科技風格操作按鈕。
+回復本次更新可 Revert 對應 PR，或還原上述備份的 index.html、curriculum-upgrade-app.js、gear-ui.mjs、gear-design.css。
+資料寫入、課程確認、學分修改、刪除、AI 辨識程式及既有資料均未變更。

@@ -8,5 +8,14 @@ export function renderGearOverview(rows,visible){
  for(const [id,count]of Object.entries(counts)){const node=document.getElementById(id);if(node)node.textContent=String(count)}
 }
 export function updateGearNavigation(view,allowed){
- for(const [id,active]of [['gearStudentsNav',['teacherView','detailView'].includes(view)],['gearCurriculumNav',false]]){const button=document.getElementById(id);if(button){button.disabled=!allowed;button.classList.toggle('active',active)}}
+ for(const [id,active]of [['gearStudentsNav',['teacherView','detailView'].includes(view)],['gearCurriculumNav',view==='curriculumDialog']]){const button=document.getElementById(id);if(button){button.disabled=!allowed;button.classList.toggle('active',active)}}
+}
+
+export function setCurriculumPanel(mode){
+ const create=mode==='create';
+ document.getElementById('curriculumList').classList.toggle('hidden',create);
+ document.getElementById('curriculumCreatePanel').classList.toggle('hidden',!create);
+ for(const [id,active]of [['showCurriculumList',!create],['showCurriculumCreate',create]]){
+  const button=document.getElementById(id);button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+ }
 }
