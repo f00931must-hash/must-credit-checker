@@ -1,4 +1,4 @@
-import {studentProgressMarkup,renderGearOverview,updateGearNavigation} from "./gear-ui.mjs?v=20261210";
+import {studentProgressMarkup,renderGearOverview,updateGearNavigation,setCurriculumPanel} from "./gear-ui.mjs?v=20261210-curriculum";
 import {parseTranscriptText} from "./transcript-text.mjs?v=2";
 import {preparePastedCurriculum,buildPastedCurriculumPayload} from "./curriculum-paste.mjs?v=2";
 import {installCurriculumReview} from "./curriculum-review.js?v=2.0.3";
@@ -33,8 +33,12 @@ document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show(b.dataset
 teacherEntry.onclick=loginAndOpenTeacher;
 document.getElementById("gearStudentsNav").onclick=()=>{if(currentAccess)show("teacherView")};
 document.getElementById("gearCurriculumNav").onclick=()=>{if(currentAccess)curriculumBtn.click()};
-addStudentBtn.onclick=async()=>{await loadCurricula();fillCurriculumSelect();if(!curricula.length){alert("請先建立至少一份時序表。");curriculumDialog.showModal();return}editingStudent=null;studentForm.reset();programInput.value="日間部四技";studentDialogTitle.textContent="新增學生";saveStudentBtn.textContent="新增學生";studentIdInput.disabled=false;studentDialog.showModal()};
-curriculumBtn.onclick=async()=>{await loadCurricula();curriculumForm.reset();syncNewCurriculumSource();curriculumError.textContent="";renderCurricula();curriculumDialog.showModal()};
+addStudentBtn.onclick=async()=>{await loadCurricula();fillCurriculumSelect();if(!curricula.length){alert("請先建立至少一份時序表。");renderCurricula();setCurriculumPanel("create");show("curriculumDialog");return}editingStudent=null;studentForm.reset();programInput.value="日間部四技";studentDialogTitle.textContent="新增學生";saveStudentBtn.textContent="新增學生";studentIdInput.disabled=false;studentDialog.showModal()};
+curriculumBtn.onclick=async()=>{await loadCurricula();curriculumForm.reset();syncNewCurriculumSource();curriculumError.textContent="";renderCurricula();setCurriculumPanel("list");show("curriculumDialog")};
+document.getElementById("curriculumPageBack").onclick=()=>show("teacherView");
+document.getElementById("showCurriculumList").onclick=()=>setCurriculumPanel("list");
+document.getElementById("showCurriculumCreate").onclick=()=>setCurriculumPanel("create");
+curriculumForm.onsubmit=event=>event.preventDefault();
 logoutBtn.onclick=async()=>{await signOut(auth);show("homeView")};
 
 let openingTeacher=false;
