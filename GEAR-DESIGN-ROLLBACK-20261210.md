@@ -33,3 +33,11 @@
 新增金屬儀表卡／機械抽屜卡切換。只讀取既有學分加總，保留原本勾選框及操作按鈕節點與事件。
 切換樣式及抽屜展開只修改頁面呈現，不寫入資料。28 項測試通過，視覺驗證使用虛構資料。
 回復：Revert 本次設計 PR；或還原備份的 index.html、curriculum-upgrade-app.js、gear-ui.mjs，移除新增 student-card-design.css / .mjs 後重新發布。不可覆寫 Firebase 資料。
+
+查看學分金屬儀表更新（2026-12-11）：
+備份分支 backup/before-detail-instruments-20261211
+備份 commit 64871409696a05ee418d2d6d2a658d9eace85ad4
+新增 detail-design.mjs / .css，只處理 DOM 呈現：姓名銘牌、四類學分儀表、四領域完成燈號、外系學分儀表、學年頁籤及學期抽屜。保留原表格與按鈕事件；支援原有 1-1 至 8-2 學期。
+未變更 totals、recognized、採認、寫入、刪除、撤銷、權限及查詢；沒有操作正式學生資料。
+驗證：29 項測試通過，使用虛構資料完成瀏覽器畫面及延修頁籤確認。
+回復方式：Revert 本次 PR，或還原備份的 index.html、curriculum-upgrade-app.js，再移除 detail-design.mjs / .css 並重新發布。不可覆寫 Firebase 資料。
