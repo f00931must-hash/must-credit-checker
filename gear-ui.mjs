@@ -1,7 +1,9 @@
 // Presentation helpers only: no network, persistence or student-data mutations.
-export function studentProgressMarkup(total,target){
+export function studentProgressMarkup(total,target,categories={}){
  const value=Number.isFinite(Number(total))?Number(total):0,max=Number(target)>0?Number(target):128,percent=Math.max(0,Math.min(100,value/max*100));
- return `<div class="gear-progress"><div><strong>${value}</strong><span> / ${max} 學分</span><small>${Math.round(percent)}%</small></div><div class="gear-track"><span style="width:${percent}%"></span></div></div>`;
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const source=Object.entries(categories).map(([name,value])=>`<span data-credit-name="${esc(name)}" data-credit-value="${Number(value)||0}"></span>`).join('');
+ return `<div class="gear-progress" data-gear-total="${value}" data-gear-target="${max}"><span hidden>${source}</span><div><strong>${value}</strong><span> / ${max} 學分</span><small>${Math.round(percent)}%</small></div><div class="gear-track"><span style="width:${percent}%"></span></div></div>`;
 }
 export function renderGearOverview(rows,visible){
  const counts={gearStudentCount:rows.filter(s=>!s.creditHolding).length,gearDepartmentCount:new Set(rows.filter(s=>!s.creditHolding).map(s=>String(s.department||'').trim()).filter(Boolean)).size,gearVisibleCount:visible.length};

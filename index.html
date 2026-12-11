@@ -7,6 +7,7 @@
   <title>學分檢核系統｜明新科技大學資源教室</title>
   <link rel="stylesheet" href="styles.css?v=1.5.6">
   <link rel="stylesheet" href="gear-design.css?v=20261211-card-gears">
+  <link rel="stylesheet" href="student-card-design.css?v=20261211">
 </head>
 <body>
   <aside class="gear-sidebar" aria-label="學分工作區導覽">
@@ -76,6 +77,7 @@
           <button type="button" id="batchExportBtn" disabled>批次下載 Excel（0）</button>
         </div>
       </div>
+      <div class="live-card-switcher" id="studentCardSwitcher" aria-label="學生卡片樣式"><button type="button" data-card-design="instrument" class="active" aria-pressed="true"><span aria-hidden="true">◉</span><span><strong>金屬儀表卡</strong><small>環形刻度 · 學分一眼掌握</small></span></button><button type="button" data-card-design="drawer" aria-pressed="false"><span aria-hidden="true">▤</span><span><strong>機械抽屜卡</strong><small>點選滑開 · 需要時再展開</small></span></button></div>
       <div class="student-list" id="studentList"></div>
     </section>
 
@@ -287,7 +289,7 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="credit-ai-cloudrun-route.js?v=1.0.0"></script>
-  <script type="module" src="curriculum-upgrade-app.js?v=20261210-metal"></script>
+  <script type="module" src="curriculum-upgrade-app.js?v=20261211-cards"></script>
 </body>
 </html>
 
