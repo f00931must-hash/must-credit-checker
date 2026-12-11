@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="gear-design.css?v=20261211-card-gears">
   <link rel="stylesheet" href="student-card-design.css?v=20261211">
 <link rel="stylesheet" href="detail-design.css?v=20261211">
-<link rel="stylesheet" href="credit-controls.css?v=20261212">
+<link rel="stylesheet" href="credit-controls.css?v=20261212-tabs">
 </head>
 <body>
   <aside class="gear-sidebar" aria-label="學分工作區導覽">
@@ -270,6 +270,7 @@
         <select id="transcriptTargetTerm" required></select>
         <small class="hint-left">系統只會比對這個學期的時序表課程，避免英文、體育貼到其他學期。</small>
       </label>
+      <div class="transcript-mode-tabs" role="tablist" aria-label="成績辨識方式"><button type="button" role="tab" data-transcript-mode="image">圖片辨識</button><button type="button" role="tab" data-transcript-mode="text">文字解析</button><button type="button" role="tab" data-transcript-mode="combined">圖片＋文字加強辨識</button></div><p id="transcriptModeHint" class="hint-left"></p>
       <div id="transcriptPasteZone" class="paste-zone" tabindex="0">
         <strong>請在這裡貼上成績截圖</strong>
         <span>先點一下此區域，再按 Ctrl＋V</span>
@@ -279,9 +280,9 @@
         <p>複製單一學期的完整課程表，須含課號、課名、學分、選別與成績。先解析核對，再確認匯入；不用呼叫AI。</p>
         <label>成績原文<textarea id="transcriptTextInput" rows="10" placeholder="在此按 Ctrl＋V 貼上成績表文字"></textarea></label>
         <button type="button" id="parseTranscriptTextBtn">解析成績文字</button>
-        <div id="transcriptTextReview"></div>
-        <button type="button" id="confirmTranscriptTextBtn" disabled>確認文字成績並匯入</button>
+
       </details>
+      <div id="transcriptReviewPanel"><div id="transcriptTextReview"></div><button type="button" id="confirmTranscriptTextBtn" disabled>確認成績並匯入</button></div>
       <p class="form-error" id="transcriptPasteError"></p>
       <menu><button value="cancel" formnovalidate>取消</button><button type="button" id="clearTranscriptImageBtn" disabled>清除重貼</button><button type="button" class="primary" id="analyzeTranscriptBtn" disabled>AI辨識成績</button></menu>
     </form>
@@ -291,7 +292,7 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="credit-ai-cloudrun-route.js?v=1.0.0"></script>
-  <script type="module" src="curriculum-upgrade-app.js?v=20261211-detail"></script>
+  <script type="module" src="curriculum-upgrade-app.js?v=20261212-tabs"></script>
 </body>
 </html>
 
