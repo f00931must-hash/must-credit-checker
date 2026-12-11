@@ -41,3 +41,10 @@
 未變更 totals、recognized、採認、寫入、刪除、撤銷、權限及查詢；沒有操作正式學生資料。
 驗證：29 項測試通過，使用虛構資料完成瀏覽器畫面及延修頁籤確認。
 回復方式：Revert 本次 PR，或還原備份的 index.html、curriculum-upgrade-app.js，再移除 detail-design.mjs / .css 並重新發布。不可覆寫 Firebase 資料。
+
+按鈕與歷史成績視窗更新（2026-12-12）：
+備份分支 backup/before-metal-transcript-20261212
+備份 commit 258b3537425fc363fe70b48db87b56ee24cfb834
+新增 credit-controls.css，統一時序表管理、新增學生、貼上歷史成績按鈕及成績貼上視窗的金屬齒輪樣式，將通識圓盤四區文字往內移。
+僅新增 CSS 與載入連結，所有 JavaScript、表單、按鈕 ID、權限、辨識流程及資料維持原樣。虛構資料瀏覽器確認視窗開關、文字面板與圓盤標示。
+回復：Revert 本次 PR，或移除 index.html 的 credit-controls.css 載入連結後重新發布。不可覆寫 Firebase 資料。
