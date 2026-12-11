@@ -26,3 +26,10 @@
 備份 commit f3302c1a9e0d0aa556e7bee83b6ff3a87da6053d
 新增已載入清單的搜尋／排序，保留原始卡片節點與按鈕事件。縮小卡片與內距，課程辨識視窗套用金屬鐵灰與齒輪圖示。
 搜尋排序只改變畫面順序與顯示，不新增資料讀取或寫入。回復可 Revert 本次 PR。
+
+雙卡片版型更新（2026-12-11）：
+備份分支 backup/before-dual-card-design-20261211
+備份 commit dc63641dbba9ab9299faaa9755f56a51dd1027e1
+新增金屬儀表卡／機械抽屜卡切換。只讀取既有學分加總，保留原本勾選框及操作按鈕節點與事件。
+切換樣式及抽屜展開只修改頁面呈現，不寫入資料。28 項測試通過，視覺驗證使用虛構資料。
+回復：Revert 本次設計 PR；或還原備份的 index.html、curriculum-upgrade-app.js、gear-ui.mjs，移除新增 student-card-design.css / .mjs 後重新發布。不可覆寫 Firebase 資料。

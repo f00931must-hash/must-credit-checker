@@ -1,4 +1,5 @@
-import {studentProgressMarkup,renderGearOverview,updateGearNavigation,setCurriculumPanel,installCurriculumTools} from "./gear-ui.mjs?v=20261210-metal";
+import {installStudentCardDesign} from "./student-card-design.mjs?v=20261211";
+import {studentProgressMarkup,renderGearOverview,updateGearNavigation,setCurriculumPanel,installCurriculumTools} from "./gear-ui.mjs?v=20261211-cards";
 import {parseTranscriptText} from "./transcript-text.mjs?v=2";
 import {preparePastedCurriculum,buildPastedCurriculumPayload} from "./curriculum-paste.mjs?v=2";
 import {installCurriculumReview} from "./curriculum-review.js?v=2.0.3";
@@ -40,6 +41,7 @@ document.getElementById("showCurriculumList").onclick=()=>setCurriculumPanel("li
 document.getElementById("showCurriculumCreate").onclick=()=>setCurriculumPanel("create");
 curriculumForm.onsubmit=event=>event.preventDefault();
 installCurriculumTools();
+installStudentCardDesign();
 logoutBtn.onclick=async()=>{await signOut(auth);show("homeView")};
 
 let openingTeacher=false;
@@ -70,8 +72,8 @@ function renderStudentList(){const keyword=studentSearchInput.value.trim().toLow
 function gearProgressForStudent(s){
  const curriculum=curriculumForStudent(s),studentTargets=curriculum?.targets||s.creditTargets||targets;
  const totalTarget=Number(curriculum?.totalCredits||s.totalCredits)||Object.values(studentTargets).reduce((n,v)=>n+(Number(v)||0),0)||128;
- const total=Object.values(creditTotalsForStudent(s,studentTargets)).reduce((n,v)=>n+v,0);
- return studentProgressMarkup(total,totalTarget);
+ const categoryTotals=creditTotalsForStudent(s,studentTargets),total=Object.values(categoryTotals).reduce((n,v)=>n+v,0);
+ return studentProgressMarkup(total,totalTarget,categoryTotals);
 }
 function openManagedStudent(s){student=s;student.id=student.studentId;currentCurriculum=curricula.find(c=>c.docId===student.curriculumId)||null;targets=currentCurriculum?.targets||student.creditTargets||{"校必修":30,"院必修":18,"專業必修":47,"專業選修":33};student.courses=student.courses?.length?student.courses:structuredClone(currentCurriculum?.courses||[]);openStudent("teacher")}
 function updateBatchControls(){const visibleIds=visibleStudentRows.map(s=>s.docId),checked=visibleIds.filter(id=>selectedStudentIds.has(id)).length;selectVisibleStudents.checked=visibleIds.length>0&&checked===visibleIds.length;selectVisibleStudents.indeterminate=checked>0&&checked<visibleIds.length;batchExportBtn.disabled=selectedStudentIds.size===0;batchExportBtn.textContent=`批次下載 Excel（${selectedStudentIds.size}）`}
